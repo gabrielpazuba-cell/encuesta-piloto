@@ -1,0 +1,6 @@
+# Datos fuente clonados (se descargan con git clone cuando hacen falta)
+pokemon-tcg-data/
+# Exportaciones CSV: se regeneran con `python3 consultar.py exportar`
+csv/
+venv/
+__pycache__/
