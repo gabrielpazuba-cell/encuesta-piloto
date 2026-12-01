@@ -2,6 +2,12 @@ import flet as ft
 import time
 import requests
 import os
+from datetime import datetime, timedelta, timezone
+
+# Hora oficial de Argentina (UTC-3, sin horario de verano desde 2009).
+# Se usa un desfase fijo para no depender de la zona horaria del servidor,
+# que en los servicios de hosting suele ser UTC (3 horas adelantada).
+ZONA_HORARIA_ARGENTINA = timezone(timedelta(hours=-3))
 
 # --- CREDENCIALES DE SUPABASE (Vía API Directa) ---
 # Le agregamos la ruta exacta a tu tabla al final de la URL
@@ -42,8 +48,9 @@ def main(page: ft.Page):
         page.controls.clear()
         
         datos_para_subir = []
-        # Supabase prefiere el formato de fecha ISO con una "T" en el medio
-        fecha_actual = time.strftime("%Y-%m-%dT%H:%M:%S")
+        # Formato ISO con la zona horaria incluida, ej: 2026-12-01T12:42:07-03:00
+        # Así la base de datos sabe exactamente a qué momento corresponde.
+        fecha_actual = datetime.now(ZONA_HORARIA_ARGENTINA).isoformat(timespec="seconds")
         
         for res in estado["resultados"]:
             datos_para_subir.append({
